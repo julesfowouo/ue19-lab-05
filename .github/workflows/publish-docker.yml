@@ -30,5 +30,13 @@ jobs:
       - name: Construire l'image Docker
         run: docker build --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" -t "$IMAGE" .
 
+      - name: Scanner l'image avec Trivy
+        uses: aquasecurity/trivy-action@v0.35.0
+        with:
+          scan-type: 'image'
+          image-ref: ${{ env.IMAGE }}
+          format: 'table'
+          exit-code: '0'
+          
       - name: Publier l'image Docker
         run: docker push "$IMAGE"
